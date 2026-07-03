@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Muslim Foods</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="Enjoy the best BBQ in Rawalpindi with fresh, juicy, charcoal-grilled tikka, malai boti, seekh kebab, and beef boti. Authentic taste and fast service.">
+    <meta name="keywords" content="BBQ Rawalpindi, best BBQ Rawalpindi, charcoal BBQ, tikka Rawalpindi, malai boti, seekh kebab, beef karahi, beef boti, BBQ restaurant Rawalpindi">
+
+    <!-- Favicon -->
+    <link href="images/faviconlogo.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<style>
+    /* Muslim Foods E-commerce Styles */
+    .mf-menu-section {
+        background: #ffffff !important;
+        padding: 80px 0;
+    }
+
+    .mf-food-card {
+        background: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .mf-food-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .mf-food-img {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 0;
+    }
+
+    .mf-food-content {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .mf-food-title {
+        color: #0F172B;
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin-bottom: 8px;
+    }
+
+    .mf-food-desc {
+        color: #6c757d;
+        font-size: 0.9rem;
+        min-height: 48px;
+        margin-bottom: 15px;
+    }
+
+    .mf-food-price {
+        color: #FEA116;
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+
+    .mf-quantity-control {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .mf-qty-btn {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #FEA116;
+        background: transparent;
+        color: #FEA116;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .mf-qty-btn:hover {
+        background: #FEA116;
+        color: white;
+    }
+
+    .mf-qty-input {
+        width: 70px;
+        text-align: center;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 8px;
+    }
+
+    .mf-add-cart-btn {
+        background: #FEA116;
+        border: none;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        width: 100%;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .mf-add-cart-btn:hover {
+        background: #e59114;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(254, 161, 22, 0.3);
+    }
+
+    /* Cart Floating Button */
+    .mf-cart-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+    }
+
+    .mf-cart-btn {
+        background: #FEA116;
+        border: none;
+        border-radius: 50px;
+        padding: 16px 30px;
+        box-shadow: 0 6px 20px rgba(254, 161, 22, 0.4);
+        color: white;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .mf-cart-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(254, 161, 22, 0.5);
+        color: white;
+    }
+
+    .mf-cart-badge {
+        background: #dc3545;
+        color: white;
+        border-radius: 50%;
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        position: absolute;
+        top: -8px;
+        right: -8px;
+    }
+
+    /* Cart Modal */
+    .mf-cart-modal .modal-content {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .mf-cart-modal .modal-header {
+        background: #FEA116;
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+        padding: 20px 30px;
+    }
+
+    .mf-cart-item {
+        padding: 20px 0;
+        border-bottom: 1px solid #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .mf-cart-item:last-child {
+        border-bottom: none;
+    }
+
+    .mf-cart-item-info {
+        flex: 1;
+    }
+
+    .mf-cart-item-name {
+        font-weight: 700;
+        color: #0F172B;
+        margin-bottom: 5px;
+    }
+
+    .mf-cart-item-price {
+        color: #FEA116;
+        font-weight: 600;
+    }
+
+    .mf-cart-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .mf-cart-qty-btn {
+        width: 35px;
+        height: 35px;
+        border: 1px solid #dee2e6;
+        background: white;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .mf-cart-qty-btn:hover {
+        background: #FEA116;
+        color: white;
+        border-color: #FEA116;
+    }
+
+    .mf-cart-qty-input {
+        width: 60px;
+        text-align: center;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        padding: 8px;
+        font-weight: 600;
+    }
+
+    .mf-cart-remove {
+        background: transparent;
+        border: 1px solid #dc3545;
+        color: #dc3545;
+        width: 35px;
+        height: 35px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .mf-cart-remove:hover {
+        background: #dc3545;
+        color: white;
+    }
+
+    .mf-cart-total {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 25px;
+        margin-top: 20px;
+    }
+
+    .mf-cart-total h4 {
+        color: #0F172B;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    /* Checkout Modal */
+    .mf-checkout-modal .modal-content {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .mf-checkout-modal .modal-header {
+        background: #FEA116;
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+        padding: 20px 30px;
+    }
+
+    .mf-checkout-form .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+
+    .mf-checkout-form .form-control:focus {
+        border-color: #FEA116;
+        box-shadow: 0 0 0 0.2rem rgba(254, 161, 22, 0.25);
+    }
+
+    .mf-checkout-form .form-label {
+        font-weight: 600;
+        color: #0F172B;
+        margin-bottom: 8px;
+    }
+
+    .mf-order-summary {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        font-family: monospace;
+        font-size: 14px;
+        resize: none;
+        height: 150px;
+    }
+
+    /* Success Notification */
+    .mf-success-msg {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        z-index: 10000;
+        background: #FEA116;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        animation: mfSlideIn 0.5s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    @keyframes mfSlideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* Empty State */
+    .mf-empty-cart {
+        text-align: center;
+        padding: 50px 20px;
+        color: #6c757d;
+    }
+
+    .mf-empty-cart i {
+        font-size: 60px;
+        margin-bottom: 20px;
+        opacity: 0.3;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .mf-cart-float {
+            bottom: 20px;
+            right: 20px;
+            left: 20px;
+        }
+        
+        .mf-cart-btn {
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .mf-food-img {
+            height: 180px;
+        }
+        
+        .mf-cart-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .mf-cart-controls {
+            width: 100%;
+            justify-content: space-between;
+        }
+        
+        .mf-success-msg {
+            top: 20px;
+            right: 20px;
+            left: 20px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .mf-menu-section {
+            padding: 60px 0;
+        }
+        
+        .mf-cart-btn {
+            padding: 14px 25px;
+            font-size: 14px;
+        }
+        
+        .mf-cart-badge {
+            width: 22px;
+            height: 22px;
+            font-size: 11px;
+        }
+        
+        .mf-qty-input {
+            width: 60px;
+        }
+        
+        .modal-dialog {
+            margin: 20px;
+        }
+    }
+    /* Checkout Modal Scrollable */
+.mf-checkout-modal .modal-body {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.mf-checkout-modal .modal-dialog {
+    max-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.mf-checkout-modal .modal-content {
+    max-height: 80vh;
+    overflow: hidden;
+}
+
+/* Scrollbar Styling */
+.mf-checkout-modal .modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.mf-checkout-modal .modal-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.mf-checkout-modal .modal-body::-webkit-scrollbar-thumb {
+    background: #FEA116;
+    border-radius: 10px;
+}
+
+.mf-checkout-modal .modal-body::-webkit-scrollbar-thumb:hover {
+    background: #e59114;
+}
+
+/* Smooth Scrolling */
+.mf-checkout-modal .modal-body {
+    scroll-behavior: smooth;
+}
+
+/* Responsive Height */
+@media (max-width: 768px) {
+    .mf-checkout-modal .modal-body {
+        max-height: 55vh;
+        padding: 15px;
+    }
+    
+    .mf-checkout-modal .modal-dialog {
+        max-height: 75vh;
+        margin: 20px 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .mf-checkout-modal .modal-body {
+        max-height: 50vh;
+        padding: 10px;
+    }
+    
+    .mf-checkout-modal .modal-dialog {
+        max-height: 70vh;
+        margin: 10px 5px;
+    }
+}
+/* Size Selection Styles */
+.mf-size-selection .btn-group {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.mf-size-selection .btn {
+    border: 2px solid #FEA116;
+    color: #FEA116;
+    font-weight: 600;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+}
+
+.mf-size-selection .btn-check:checked + .btn {
+    background: #FEA116;
+    border-color: #FEA116;
+    color: white;
+}
+
+.mf-size-selection .btn:hover {
+    background: #FEA116;
+    color: white;
+}
+
+/* Responsive size buttons */
+@media (max-width: 576px) {
+    .mf-size-selection .btn {
+        font-size: 0.75rem;
+        padding: 6px 8px;
+    }
+}
+/* Beverages Section Styles */
+.mf-beverage-item {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.mf-bev-btn {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #FEA116;
+    background: transparent;
+    color: #FEA116;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.mf-bev-btn:hover {
+    background: #FEA116;
+    color: white;
+}
+
+.mf-bev-qty {
+    width: 50px;
+    text-align: center;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 5px;
+    background: white;
+}
+
+.mf-beverage-item h6 {
+    color: #0F172B;
+    font-weight: 600;
+}
+
+/* Responsive beverages */
+@media (max-width: 576px) {
+    .mf-beverage-item {
+        padding: 12px;
+    }
+    
+    .mf-bev-btn {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .mf-bev-qty {
+        width: 45px;
+    }
+}
+/* Additional Styling for Organized Sections */
+#mf-beverages-section .text-muted.fw-bold {
+    color: #FEA116 !important;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mf-beverage-item {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.mf-beverage-item:hover {
+    background: #ffffff;
+    border-color: #FEA116;
+    box-shadow: 0 2px 8px rgba(254, 161, 22, 0.1);
+}
+
+.mf-beverage-item h6 {
+    color: #0F172B;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.mf-beverage-item small {
+    color: #6c757d;
+    font-size: 0.8rem;
+}
+
+/* Beverage controls styling */
+.mf-bev-btn {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #FEA116;
+    background: transparent;
+    color: #FEA116;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.mf-bev-btn:hover {
+    background: #FEA116;
+    color: white;
+    transform: scale(1.05);
+}
+
+.mf-bev-qty {
+    width: 50px;
+    text-align: center;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 5px;
+    background: white;
+    color: #0F172B;
+}
+
+/* Section divider */
+#mf-beverages-section .border-bottom {
+    border-color: #FEA116 !important;
+}
+
+/* Price styling */
+.text-primary.fw-bold {
+    color: #FEA116 !important;
+    min-width: 70px;
+    text-align: right;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 576px) {
+    .mf-beverage-item {
+        padding: 12px;
+    }
+    
+    .mf-beverage-item h6 {
+        font-size: 0.9rem;
+    }
+    
+    .mf-beverage-item small {
+        font-size: 0.75rem;
+    }
+    
+    .mf-bev-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.7rem;
+    }
+    
+    .mf-bev-qty {
+        width: 45px;
+        font-size: 0.8rem;
+    }
+    
+    .text-primary.fw-bold {
+        font-size: 0.9rem;
+        min-width: 60px;
+    }
+}
+
+/* For very small screens */
+@media (max-width: 400px) {
+    .mf-beverage-controls {
+        gap: 8px !important;
+    }
+    
+    .mf-bev-btn {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .mf-bev-qty {
+        width: 40px;
+    }
+}
+</style>
+<body>
+    <div class="container-xxl bg-white p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-xxl position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 px-lg-5 py-3 py-lg-0">
+                <a href="" class="navbar-brand p-0">
+                    <h1 class="text-primary m-0"><i class="fa fa-utensils me-3"></i>Muslim Foods</h1>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0 pe-4">
+                        <a href="index.html" class="nav-item nav-link active">Home</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                        <a href="service.html" class="nav-item nav-link">Service</a>
+                        <a href="menu.html" class="nav-item nav-link">Menu</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu m-0">
+                                <a href="booking.html" class="dropdown-item">Booking</a>
+                                <a href="team.html" class="dropdown-item">Our Team</a>
+                                <a href="testimonial.html" class="dropdown-item">Testimonial</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-xxl py-5 bg-dark hero-header mb-5">
+                <div class="container my-5 py-5">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6 text-center text-lg-start">
+                            <h1 class="display-3 text-white animated slideInLeft">Enjoy Our<br>Delicious Meal</h1>
+                            <p class="text-white animated slideInLeft mb-4 pb-2">"Where Every Bite Tells a Story, and Every Flavor Whispers Welcome. Indulge in Culinary Excellence at Muslim Foods."</p>
+                        </div>
+                        <div class="col-lg-6 text-center text-lg-end overflow-hidden">
+                            <img class="img-fluid" src="img/hero.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Navbar & Hero End -->
+   
+    <!-- Muslim Foods Menu Section Start -->
+<div class="container-xxl mf-menu-section">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h5 class="section-title ff-secondary text-center text-primary fw-normal">Food Menu</h5>
+            <h1 class="mb-5">Most Popular Items</h1>
+        </div>
+        <div class="row g-4">
+          <!-- Malai Tikka Boti - UPDATED CODE -->
+<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="mf-food-card">
+        <img src="img/milaitikkabotti-min.jpg" alt="Malai Tikka Boti" class="mf-food-img">
+        <div class="mf-food-content">
+            <h4 class="mf-food-title">Malai Tikka Boti</h4>
+            <p class="mf-food-desc">4 Pieces - Creamy marinated chicken tikka</p>
+            <div class="mf-food-price">
+                <span class="text-danger text-decoration-line-through me-2" style="font-size: 1rem;">Rs. 400</span>
+                Rs. 349
+            </div>
+            <div class="mf-quantity-control">
+                <button class="mf-qty-btn minus-btn">-</button>
+                <input type="number" class="mf-qty-input" value="1" min="1" max="10">
+                <button class="mf-qty-btn plus-btn">+</button>
+            </div>
+            <button class="mf-add-cart-btn" data-item="Malai Tikka Boti (4 pcs)" data-price="349">
+                <i class="fa fa-cart-plus me-2"></i>Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+            <!-- Lemon Tikka Boti -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="mf-food-card">
+                    <img src="img/lemontikkabotti-min.jpg" alt="Lemon Tikka Boti" class="mf-food-img">
+                    <div class="mf-food-content">
+                        <h4 class="mf-food-title">Lemon Tikka Boti</h4>
+                        <p class="mf-food-desc">4 Pieces - Tangy lemon marinated chicken</p>
+                        <div class="mf-food-price">
+                            <span class="text-danger text-decoration-line-through me-2" style="font-size: 1rem;">Rs. 300</span>
+                            Rs. 249
+                        </div>
+                        <div class="mf-quantity-control">
+                            <button class="mf-qty-btn minus-btn">-</button>
+                            <input type="number" class="mf-qty-input" value="1" min="1" max="10">
+                            <button class="mf-qty-btn plus-btn">+</button>
+                        </div>
+                        <button class="mf-add-cart-btn" data-item="Lemon Tikka Boti (4 pcs)" data-price="249">
+                            <i class="fa fa-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beef Tikka -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="mf-food-card">
+                    <img src="img/beeftikkabotti-min.jpg" alt="Beef Tikka" class="mf-food-img">
+                    <div class="mf-food-content">
+                        <h4 class="mf-food-title">Beef Tikka</h4>
+                        <p class="mf-food-desc">4 Pieces - Spicy beef pieces grilled perfectly</p>
+                        <div class="mf-food-price">
+                            <span class="text-danger text-decoration-line-through me-2" style="font-size: 1rem;">Rs. 150</span>
+                            Rs. 129
+                        </div>
+                        <div class="mf-quantity-control">
+                            <button class="mf-qty-btn minus-btn">-</button>
+                            <input type="number" class="mf-qty-input" value="1" min="1" max="10">
+                            <button class="mf-qty-btn plus-btn">+</button>
+                        </div>
+                        <button class="mf-add-cart-btn" data-item="Beef Tikka (4 pcs)" data-price="129">
+                            <i class="fa fa-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beef Kabab -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                <div class="mf-food-card">
+                    <img src="img/beefkabab-min.jpg" alt="Beef Kabab" class="mf-food-img">
+                    <div class="mf-food-content">
+                        <h4 class="mf-food-title">Beef Kabab</h4>
+                        <p class="mf-food-desc">1 Piece - Juicy beef kabab with special spices</p>
+                        <div class="mf-food-price">
+                            <span class="text-danger text-decoration-line-through me-2" style="font-size: 1rem;">Rs. 150</span>
+                            Rs. 129
+                        </div>
+                        <div class="mf-quantity-control">
+                            <button class="mf-qty-btn minus-btn">-</button>
+                            <input type="number" class="mf-qty-input" value="1" min="1" max="10">
+                            <button class="mf-qty-btn plus-btn">+</button>
+                        </div>
+                        <button class="mf-add-cart-btn" data-item="Beef Kabab (1 piece)" data-price="129">
+                            <i class="fa fa-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beef Kabab Karahi -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="mf-food-card">
+                    <img src="img/beefkababkarahi-min.jpg" alt="Beef Kabab Karahi" class="mf-food-img">
+                    <div class="mf-food-content">
+                        <h4 class="mf-food-title">Beef Kabab Karahi</h4>
+                        <p class="mf-food-desc">Beef kababs cooked in karahi style</p>
+                        
+                        <!-- Size Selection Buttons -->
+                        <div class="mf-size-selection mb-3">
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="beefKababKarahiSize" id="beefKababKarahiHalf" autocomplete="off" checked>
+                                <label class="btn btn-outline-primary" for="beefKababKarahiHalf">Half - Rs. 999</label>
+                                
+                                <input type="radio" class="btn-check" name="beefKababKarahiSize" id="beefKababKarahiFull" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="beefKababKarahiFull">
+                                    Full - Rs. 1949
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mf-quantity-control">
+                            <button class="mf-qty-btn minus-btn">-</button>
+                            <input type="number" class="mf-qty-input" value="1" min="1" max="10">
+                            <button class="mf-qty-btn plus-btn">+</button>
+                        </div>
+                        <button class="mf-add-cart-btn karahi-btn" data-item="Beef Kabab Karahi (Half)" data-price="999" data-full-price="1949" data-half-price="999">
+                            <i class="fa fa-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beef Tikka Karahi -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
+                <div class="mf-food-card">
+                    <img src="img/beeftikkakarahi-min.jpg" alt="Beef Tikka Karahi" class="mf-food-img">
+                    <div class="mf-food-content">
+                        <h4 class="mf-food-title">Beef Tikka Karahi</h4>
+                        <p class="mf-food-desc">Beef tikka cooked in karahi style</p>
+                        
+                        <!-- Size Selection Buttons -->
+                        <div class="mf-size-selection mb-3">
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="beefTikkaKarahiSize" id="beefTikkaKarahiHalf" autocomplete="off" checked>
+                                <label class="btn btn-outline-primary" for="beefTikkaKarahiHalf">Half - Rs. 999</label>
+                                
+                                <input type="radio" class="btn-check" name="beefTikkaKarahiSize" id="beefTikkaKarahiFull" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="beefTikkaKarahiFull">
+                                    Full - Rs. 1949
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mf-quantity-control">
+                            <button class="mf-qty-btn minus-btn">-</button>
+                            <input type="number" class="mf-qty-input" value="1" min="1" max="10">
+                            <button class="mf-qty-btn plus-btn">+</button>
+                        </div>
+                        <button class="mf-add-cart-btn karahi-btn" data-item="Beef Tikka Karahi (Half)" data-price="999" data-full-price="1949" data-half-price="999">
+                            <i class="fa fa-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beef Kabab & Tikka Karahi (Mix) -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="mf-food-card">
+                    <img src="img/beefkarahimix-min.jpg" alt="Beef Kabab & Tikka Karahi Mix" class="mf-food-img">
+                    <div class="mf-food-content">
+                        <h4 class="mf-food-title">Beef Kabab & Tikka Karahi</h4>
+                        <p class="mf-food-desc">Combination of kabab and tikka in karahi</p>
+                        
+                        <!-- Size Selection Buttons -->
+                        <div class="mf-size-selection mb-3">
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="mixKarahiSize" id="mixKarahiHalf" autocomplete="off" checked>
+                                <label class="btn btn-outline-primary" for="mixKarahiHalf">Half - Rs. 999</label>
+                                
+                                <input type="radio" class="btn-check" name="mixKarahiSize" id="mixKarahiFull" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="mixKarahiFull">
+                                    Full - Rs. 1949
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mf-quantity-control">
+                            <button class="mf-qty-btn minus-btn">-</button>
+                            <input type="number" class="mf-qty-input" value="1" min="1" max="10">
+                            <button class="mf-qty-btn plus-btn">+</button>
+                        </div>
+                        <button class="mf-add-cart-btn karahi-btn" data-item="Beef Kabab & Tikka Karahi (Mix Half)" data-price="999" data-full-price="1949" data-half-price="999">
+                            <i class="fa fa-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Muslim Foods Menu Section End -->
+
+        <!-- Service Start -->
+        <div class="container-xxl py-5">
+            <div class="container text-center">
+            <h5 class="section-title ff-secondary text-center text-primary mb-5 fw-normal">Our Services</h5>
+                <div class="row g-4">
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-user-tie text-primary mb-4"></i>
+                                <h5>Master Chefs</h5>
+                                <p>Precision in Every Culinary Creation.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-utensils text-primary mb-4"></i>
+                                <h5>Quality Food</h5>
+                                <p>A Symphony of Freshness and Flavor.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-cart-plus text-primary mb-4"></i>
+                                <h5>Online Order</h5>
+                                <p> Convenience at Your Fingertips, Anytime, Anywhere.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-headset text-primary mb-4"></i>
+                                <h5>24/7 Service</h5>
+                                <p>Uninterrupted Hospitality, Around the Clock.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Service End -->
+
+        <!-- About Start -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="row g-3">
+                            <div class="col-6 text-start">
+                                <img class="img-fluid rounded w-100 wow zoomIn" data-wow-delay="0.1s" src="img/about-1.jpg">
+                            </div>
+                            <div class="col-6 text-start">
+                                <img class="img-fluid rounded w-75 wow zoomIn" data-wow-delay="0.3s" src="img/about-2.jpg" style="margin-top: 25%;">
+                            </div>
+                            <div class="col-6 text-end">
+                                <img class="img-fluid rounded w-75 wow zoomIn" data-wow-delay="0.5s" src="img/about-3.jpg">
+                            </div>
+                            <div class="col-6 text-end">
+                                <img class="img-fluid rounded w-100 wow zoomIn" data-wow-delay="0.7s" src="img/about-4.jpg">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h5 class="section-title ff-secondary text-start text-primary fw-normal">About Us</h5>
+                        <h1 class="mb-4">Welcome to <i class="fa fa-utensils text-primary me-2"></i>Muslim Foods</h1>
+                       <p class="mb-4"> "Welcome to Muslim Foods — your trusted destination for authentic Muslim cuisine, where tradition, flavor, and hospitality come together. Rooted in rich culinary heritage, our kitchen brings you the finest BBQ, sizzling karahi, and a wide range of freshly prepared halal dishes."</p>
+                        <p class="mb-4"> "Experience the warmth of true hospitality as our skilled chefs craft every meal with care, quality, and passion. Whether you're enjoying a family dinner, hosting a gathering, or planning a special event, Muslim Foods delivers unforgettable taste with our premium catering services."</p>
+                          <p class="mb-4">"Join us for a flavorful journey where every bite reflects our commitment to excellence, freshness, and the vibrant spirit of Muslim cuisine."</p>
+                        <div class="row g-4 mb-4">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center border-start border-5 border-primary px-3">
+                                    <h1 class="flex-shrink-0 display-5 text-primary mb-0" data-toggle="counter-up">25</h1>
+                                    <div class="ps-4">
+                                        <p class="mb-0">Years of</p>
+                                        <h6 class="text-uppercase mb-0">Experience</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center border-start border-5 border-primary px-3">
+                                    <h1 class="flex-shrink-0 display-5 text-primary mb-0" data-toggle="counter-up">5</h1>
+                                    <div class="ps-4">
+                                        <p class="mb-0">Popular</p>
+                                        <h6 class="text-uppercase mb-0">Master Chefs</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="btn btn-primary py-3 px-5 mt-2" href="about.html">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- About End -->
+
+       <!-- Testimonial Start -->
+<div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container">
+        <div class="text-center">
+            <h5 class="section-title ff-secondary text-center text-primary fw-normal">Testimonial</h5>
+            <h1 class="mb-5">Our Clients Say!!!</h1>
+        </div>
+        <div class="owl-carousel testimonial-carousel">
+            <div class="testimonial-item bg-transparent border rounded p-4">
+                <i class="fa fa-quote-left fa-2x text-primary mb-3"></i>
+                <p>I ordered BBQ online from Muslim Foods and it arrived hot and perfectly spiced. Loved the taste — definitely ordering again!</p>
+                <div class="d-flex align-items-center">
+                    <img class="img-fluid flex-shrink-0 rounded-circle" src="img/hassan.png" style="width: 50px; height: 50px;">
+                    <div class="ps-3">
+                        <h5 class="mb-1">Muhammad Hassan</h5>
+                        <small>Rawalpindi</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-item bg-transparent border rounded p-4">
+                <i class="fa fa-quote-left fa-2x text-primary mb-3"></i>
+                <p>I placed an order for Kabab Karahi from their website, and it was amazing! The flavors were authentic and every bite was perfect.</p>
+                <div class="d-flex align-items-center">
+                    <img class="img-fluid flex-shrink-0 rounded-circle" src="img/ayan.jpg" style="width: 50px; height: 50px;">
+                    <div class="ps-3">
+                        <h5 class="mb-1">Ayan Ahmad</h5>
+                        <small>Rawalpindi</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-item bg-transparent border rounded p-4">
+                <i class="fa fa-quote-left fa-2x text-primary mb-3"></i>
+                <p>Ordered Chicken Karahi online for dinner, and it was just like homemade! Fresh, spicy, and delivered on time. Highly recommend Muslim Foods.</p>
+                <div class="d-flex align-items-center">
+                    <img class="img-fluid flex-shrink-0 rounded-circle" src="img/hammad.png" style="width: 50px; height: 50px;">
+                    <div class="ps-3">
+                        <h5 class="mb-1">Muhammad Hammad</h5>
+                        <small>Islamabad</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-item bg-transparent border rounded p-4">
+                <i class="fa fa-quote-left fa-2x text-primary mb-3"></i>
+                <p>We ordered a mix of BBQ and Karahi for our family gathering from their website. Everything was cooked perfectly and everyone loved it!</p>
+                <div class="d-flex align-items-center">
+                    <img class="img-fluid flex-shrink-0 rounded-circle" src="img/azeem.png" style="width: 50px; height: 50px;">
+                    <div class="ps-3">
+                        <h5 class="mb-1">Muhammad Azeem</h5>
+                        <small>Rawalpindi</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Testimonial End -->
+
+        <!-- Footer Start -->
+        <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Company</h4>
+                        <a class="btn btn-link" href="about.html">About Us</a>
+                        <a class="btn btn-link" href="contact.html">Contact Us</a>
+                        <a class="btn btn-link" href="service.html">Services</a>
+                        <a class="btn btn-link" href="menu.html">Menu</a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Contact</h4>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Rawalpindi, Pakistan</p>
+                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+923369511827</p>
+                        <p class="mb-2"><i class="fa fa-envelope me-3"></i>muslimfoodsrawalpindi@gmail.com</p>
+                        <div class="d-flex pt-2">
+                            <a class="btn btn-outline-light btn-social" href="https://wa.me/923369511827"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Opening</h4>
+                        <h5 class="text-light fw-normal">Monday - Sunday</h5>
+                        <p>06PM - 02AM</p>
+                    </div>
+                <!-- Updated Newsletter Section with PHP -->
+<div class="col-lg-3 col-md-6">
+    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Newsletter</h4>
+    <p>Stay updated with the latest from Muslim Foods! Discover mouth-watering BBQ, sizzling Karahi, and our special Kabab Karahi. Subscribe now and never miss a chance to order your favorite halal dishes straight from our kitchen to your home.</p>
+    
+    <div class="newsletter-form" style="max-width: 400px;">
+        <form id="newsletter-form">
+            <div class="input-group">
+                <input type="email" 
+                       class="form-control" 
+                       name="email" 
+                       placeholder="Your email address" 
+                       required
+                       style="border: 2px solid #FEA116; border-right: none;">
+                <button class="btn btn-primary" type="submit" 
+                        style="background: #FEA116; border: 2px solid #FEA116;">
+                    <i class="fa fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.newsletter-form .input-group {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.newsletter-form .form-control {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 8px 0 0 8px;
+}
+
+.newsletter-form .btn {
+    padding: 12px 20px;
+    border-radius: 0 8px 8px 0;
+    border: none;
+}
+</style>
+                </div>
+            </div>
+            <div class="container">
+                <div class="copyright">
+                    <div class="row">
+                        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                            &copy; <a class="border-bottom" href="#">Muslim Foods</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-md-6 text-center text-md-end mb-3 mb-md-0">
+                             <p>Designed & Developed by: +923033477789</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+    
+    <!-- Muslim Foods Cart Floating Button -->
+    <div class="mf-cart-float">
+        <button class="mf-cart-btn" data-bs-toggle="modal" data-bs-target="#mfCartModal">
+            <i class="fa fa-shopping-cart"></i>
+            <span class="mf-cart-text">View Cart</span>
+            <span class="mf-cart-badge">0</span>
+        </button>
+    </div>
+
+ <!-- Muslim Foods Cart Modal - UPDATED WITH RAITA & ROTI -->
+<div class="modal fade mf-cart-modal" id="mfCartModal" tabindex="-1" aria-labelledby="mfCartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mfCartModalLabel">Your Order</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="mf-cart-items">
+                    <div class="mf-empty-cart">
+                        <i class="fa fa-shopping-cart"></i>
+                        <h5>Your cart is empty</h5>
+                        <p>Add some delicious items to get started!</p>
+                    </div>
+                </div>
+                
+                <!-- ADDITIONAL BEVERAGES & EXTRAS SECTION -->
+                <div id="mf-beverages-section" class="mt-4" style="display: none;">
+                    <h6 class="border-bottom pb-2 mb-3">
+                        <i class="fa fa-glass-whiskey text-primary me-2"></i>
+                        Additional Items
+                    </h6>
+                    
+                    <!-- Beverages -->
+                    <div class="mb-3">
+                        <small class="text-muted fw-bold">Beverages</small>
+                    </div>
+                    
+                    <div class="mf-beverage-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Pepsi 345ml</h6>
+                                <small class="text-muted">Cold refreshing drink</small>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="text-primary fw-bold">Rs. 100</span>
+                                <div class="mf-beverage-controls d-flex align-items-center gap-2">
+                                    <button class="mf-bev-btn mf-bev-minus" data-bev="pepsi">
+                                        <i class="fa fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="mf-bev-qty" data-bev="pepsi" value="0" min="0" max="10" readonly>
+                                    <button class="mf-bev-btn mf-bev-plus" data-bev="pepsi">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mf-beverage-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">7Up 345ml</h6>
+                                <small class="text-muted">Lemon lime refreshment</small>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="text-primary fw-bold">Rs. 100</span>
+                                <div class="mf-beverage-controls d-flex align-items-center gap-2">
+                                    <button class="mf-bev-btn mf-bev-minus" data-bev="sevenup">
+                                        <i class="fa fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="mf-bev-qty" data-bev="sevenup" value="0" min="0" max="10" readonly>
+                                    <button class="mf-bev-btn mf-bev-plus" data-bev="sevenup">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mf-beverage-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Water 345ml</h6>
+                                <small class="text-muted">Pure drinking water</small>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="text-primary fw-bold">Rs. 70</span>
+                                <div class="mf-beverage-controls d-flex align-items-center gap-2">
+                                    <button class="mf-bev-btn mf-bev-minus" data-bev="water">
+                                        <i class="fa fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="mf-bev-qty" data-bev="water" value="0" min="0" max="10" readonly>
+                                    <button class="mf-bev-btn mf-bev-plus" data-bev="water">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- NEW: Raita & Roti Section -->
+                    <div class="mb-3 mt-4">
+                        <small class="text-muted fw-bold">Extras</small>
+                    </div>
+                    
+                    <div class="mf-beverage-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Raita</h6>
+                                <small class="text-muted">Fresh yogurt dip with spices</small>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="text-primary fw-bold">Rs. 50</span>
+                                <div class="mf-beverage-controls d-flex align-items-center gap-2">
+                                    <button class="mf-bev-btn mf-bev-minus" data-bev="raita">
+                                        <i class="fa fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="mf-bev-qty" data-bev="raita" value="0" min="0" max="10" readonly>
+                                    <button class="mf-bev-btn mf-bev-plus" data-bev="raita">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mf-beverage-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Khameri Roti</h6>
+                                <small class="text-muted">Soft leavened bread</small>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="text-primary fw-bold">Rs. 35</span>
+                                <div class="mf-beverage-controls d-flex align-items-center gap-2">
+                                    <button class="mf-bev-btn mf-bev-minus" data-bev="khameri_roti">
+                                        <i class="fa fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="mf-bev-qty" data-bev="khameri_roti" value="0" min="0" max="10" readonly>
+                                    <button class="mf-bev-btn mf-bev-plus" data-bev="khameri_roti">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- ADD THIS DELIVERY MESSAGE -->
+    <div class="alert alert-info alert-dismissible fade show mt-3" style="font-size: 0.85rem;">
+        <i class="fa fa-truck me-2"></i>
+        <strong>Delivery Info:</strong> Delivery charges are applied separately according to your destination.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+                <div class="mf-cart-total">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4>Total Amount:</h4>
+                        <h4 class="text-primary">Rs. <span id="mf-cart-total">0</span></h4>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                <button type="button" class="btn btn-primary" id="mf-checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+
+ <!-- Muslim Foods Checkout Modal - SCROLLABLE -->
+<div class="modal fade mf-checkout-modal" id="mfCheckoutModal" tabindex="-1" aria-labelledby="mfCheckoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="mfCheckoutModalLabel">Checkout</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="mf-checkout-form">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" name="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Delivery Address *</label>
+                        <textarea class="form-control" name="address" rows="2" required placeholder="House #, Street, Area, City"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Order Summary</label>
+                        <textarea class="form-control mf-order-summary" name="order_details" id="mf-order-details" readonly></textarea>
+                    </div>
+                    <!-- ADD THIS DELIVERY MESSAGE IN CHECKOUT -->
+        <div class="alert alert-warning mb-3" style="font-size: 0.85rem;">
+            <i class="fa fa-info-circle me-2"></i>
+            <strong>Note:</strong> Delivery charges will be calculated based on your delivery address and applied separately. You will receive a confirmation call shortly. For more info contact us at +923369511827.
+        </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Total Amount</label>
+                            <input type="text" class="form-control" id="mf-order-total" name="total_amount" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Payment Method</label>
+                            <select class="form-select" name="payment_method">
+                                <option value="Cash on Delivery">Cash on Delivery</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Special Instructions</label>
+                        <textarea class="form-control" name="instructions" rows="2" placeholder="Any special requests..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-3">
+                        <i class="fa fa-paper-plane me-2"></i>Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Muslim Foods E-commerce JavaScript -->
+    <script>
+   // Muslim Foods Cart System - UPDATED WITH PHP
+let mfCart = [];
+let mfBeverages = {
+    pepsi: { name: "Pepsi 345ml", price: 100, quantity: 0 },
+    sevenup: { name: "7Up 345ml", price: 100, quantity: 0 },
+    water: { name: "Water 345ml", price: 70, quantity: 0 },
+    raita: { name: "Raita", price: 50, quantity: 0 },
+    khameri_roti: { name: "Khameri Roti", price: 35, quantity: 0 }
+};
+
+// Update cart badge
+function updateMFCartBadge() {
+    const foodItems = mfCart.reduce((sum, item) => sum + item.quantity, 0);
+    const beverageItems = Object.values(mfBeverages).reduce((sum, bev) => sum + bev.quantity, 0);
+    const totalItems = foodItems + beverageItems;
+    
+    document.querySelector('.mf-cart-badge').textContent = totalItems;
+    
+    const cartText = document.querySelector('.mf-cart-text');
+    if (totalItems > 0) {
+        cartText.textContent = `View Cart (${totalItems})`;
+    } else {
+        cartText.textContent = 'View Cart';
+    }
+}
+
+// Update cart display
+function updateMFCartDisplay() {
+    const cartItems = document.getElementById('mf-cart-items');
+    const beveragesSection = document.getElementById('mf-beverages-section');
+    const cartTotal = document.getElementById('mf-cart-total');
+    
+    if (mfCart.length > 0) {
+        beveragesSection.style.display = 'block';
+    } else {
+        beveragesSection.style.display = 'none';
+    }
+    
+    if (mfCart.length === 0) {
+        cartItems.innerHTML = `
+            <div class="mf-empty-cart">
+                <i class="fa fa-shopping-cart"></i>
+                <h5>Your cart is empty</h5>
+                <p>Add some delicious items to get started!</p>
+            </div>
+        `;
+        cartTotal.textContent = '0';
+        return;
+    }
+    
+    let total = 0;
+    cartItems.innerHTML = '';
+    
+    mfCart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        cartItems.innerHTML += `
+            <div class="mf-cart-item">
+                <div class="mf-cart-item-info">
+                    <div class="mf-cart-item-name">${item.name}</div>
+                    <div class="mf-cart-item-price">Rs. ${item.price} × ${item.quantity} = Rs. ${itemTotal}</div>
+                </div>
+                <div class="mf-cart-controls">
+                    <button class="mf-cart-qty-btn mf-cart-minus" data-index="${index}">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                    <input type="number" class="mf-cart-qty-input" value="${item.quantity}" min="1" max="99" readonly>
+                    <button class="mf-cart-qty-btn mf-cart-plus" data-index="${index}">
+                        <i class="fa fa-plus"></i>
+                    </button>
+                    <button class="mf-cart-remove" data-index="${index}">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+    
+    Object.values(mfBeverages).forEach(bev => {
+        total += bev.price * bev.quantity;
+    });
+    
+    cartTotal.textContent = total;
+}
+
+// Update beverage quantities
+function updateBeverageQuantity(beverage, change) {
+    const newQuantity = mfBeverages[beverage].quantity + change;
+    
+    if (newQuantity >= 0 && newQuantity <= 10) {
+        mfBeverages[beverage].quantity = newQuantity;
+        
+        const qtyInput = document.querySelector(`.mf-bev-qty[data-bev="${beverage}"]`);
+        if (qtyInput) {
+            qtyInput.value = newQuantity;
+        }
+        
+        updateMFCartDisplay();
+        updateMFCartBadge();
+        
+        if (change > 0) {
+            showMFSuccessMessage(`${mfBeverages[beverage].name} added!`);
+        }
+    }
+}
+
+// Show success message
+function showMFSuccessMessage(message) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'mf-success-msg';
+    messageDiv.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fa fa-check-circle me-2"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(messageDiv);
+    
+    setTimeout(() => {
+        if (messageDiv.parentNode) {
+            messageDiv.remove();
+        }
+    }, 3000);
+}
+
+// Initialize the cart system
+function initializeMFCartSystem() {
+    mfCart = [];
+    Object.keys(mfBeverages).forEach(bev => {
+        mfBeverages[bev].quantity = 0;
+    });
+    
+    updateMFCartDisplay();
+    updateMFCartBadge();
+    
+    console.log("Muslim Foods Cart System Initialized!");
+}
+
+// PHP Form Submission Function
+function submitOrderForm(formData) {
+    return fetch('order-handler.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('Form submitted successfully:', data);
+        return data;
+    })
+    .catch(error => {
+        console.error('Error submitting form:', error);
+        throw error;
+    });
+}
+
+// Newsletter Form Submission
+function submitNewsletterForm(formData) {
+    return fetch('newsletter-handler.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('Newsletter submitted:', data);
+        return data;
+    })
+    .catch(error => {
+        console.error('Error submitting newsletter:', error);
+        throw error;
+    });
+}
+
+// Event listeners for menu items
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize cart system
+    initializeMFCartSystem();
+    
+    // Quantity buttons in menu
+    document.querySelectorAll('.plus-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const input = this.parentElement.querySelector('.mf-qty-input');
+            input.value = parseInt(input.value) + 1;
+        });
+    });
+    
+    document.querySelectorAll('.minus-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const input = this.parentElement.querySelector('.mf-qty-input');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        });
+    });
+    
+    // Add to cart buttons
+    document.querySelectorAll('.mf-add-cart-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const itemName = this.getAttribute('data-item');
+            const itemPrice = parseInt(this.getAttribute('data-price'));
+            const quantity = parseInt(this.closest('.mf-food-card').querySelector('.mf-qty-input').value);
+            
+            console.log("Adding to cart:", itemName, itemPrice, quantity);
+            
+            const existingItemIndex = mfCart.findIndex(item => item.name === itemName);
+            
+            if (existingItemIndex > -1) {
+                mfCart[existingItemIndex].quantity += quantity;
+                showMFSuccessMessage(`${quantity} more ${itemName} added to cart!`);
+            } else {
+                mfCart.push({
+                    name: itemName,
+                    price: itemPrice,
+                    quantity: quantity
+                });
+                showMFSuccessMessage(`${itemName} added to cart!`);
+            }
+            
+            updateMFCartDisplay();
+            updateMFCartBadge();
+            
+            // Reset quantity to 1
+            this.closest('.mf-food-card').querySelector('.mf-qty-input').value = 1;
+        });
+    });
+    
+    // Beverage controls
+    document.querySelectorAll('.mf-bev-plus').forEach(button => {
+        button.addEventListener('click', function() {
+            const beverage = this.getAttribute('data-bev');
+            updateBeverageQuantity(beverage, 1);
+        });
+    });
+    
+    document.querySelectorAll('.mf-bev-minus').forEach(button => {
+        button.addEventListener('click', function() {
+            const beverage = this.getAttribute('data-bev');
+            updateBeverageQuantity(beverage, -1);
+        });
+    });
+    
+    // Cart operations
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('mf-cart-plus') || e.target.closest('.mf-cart-plus')) {
+            const button = e.target.classList.contains('mf-cart-plus') ? e.target : e.target.closest('.mf-cart-plus');
+            const index = parseInt(button.getAttribute('data-index'));
+            mfCart[index].quantity += 1;
+            updateMFCartDisplay();
+            updateMFCartBadge();
+        }
+        
+        if (e.target.classList.contains('mf-cart-minus') || e.target.closest('.mf-cart-minus')) {
+            const button = e.target.classList.contains('mf-cart-minus') ? e.target : e.target.closest('.mf-cart-minus');
+            const index = parseInt(button.getAttribute('data-index'));
+            if (mfCart[index].quantity > 1) {
+                mfCart[index].quantity -= 1;
+                updateMFCartDisplay();
+                updateMFCartBadge();
+            }
+        }
+        
+        if (e.target.classList.contains('mf-cart-remove') || e.target.closest('.mf-cart-remove')) {
+            const button = e.target.classList.contains('mf-cart-remove') ? e.target : e.target.closest('.mf-cart-remove');
+            const index = parseInt(button.getAttribute('data-index'));
+            const itemName = mfCart[index].name;
+            mfCart.splice(index, 1);
+            updateMFCartDisplay();
+            updateMFCartBadge();
+            showMFSuccessMessage(`${itemName} removed from cart`);
+        }
+    });
+    
+    // Checkout functionality
+    document.getElementById('mf-checkout-btn').addEventListener('click', function() {
+        const foodItems = mfCart.length;
+        const beverageItems = Object.values(mfBeverages).filter(bev => bev.quantity > 0).length;
+        
+        if (foodItems === 0 && beverageItems === 0) {
+            showMFSuccessMessage('Your cart is empty!');
+            return;
+        }
+        
+        const cartModal = bootstrap.Modal.getInstance(document.getElementById('mfCartModal'));
+        if (cartModal) {
+            cartModal.hide();
+        }
+        
+        // Prepare order details
+        let orderDetails = 'ORDER DETAILS:\n\n';
+        let totalAmount = 0;
+        
+        // Food items
+        mfCart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            totalAmount += itemTotal;
+            orderDetails += `• ${item.name} - Rs. ${item.price} x ${item.quantity} = Rs. ${itemTotal}\n`;
+        });
+        
+        // Beverage items
+        Object.values(mfBeverages).forEach(bev => {
+            if (bev.quantity > 0) {
+                const bevTotal = bev.price * bev.quantity;
+                totalAmount += bevTotal;
+                orderDetails += `• ${bev.name} - Rs. ${bev.price} x ${bev.quantity} = Rs. ${bevTotal}\n`;
+            }
+        });
+        
+        orderDetails += `\nTOTAL AMOUNT: Rs. ${totalAmount}`;
+        
+        document.getElementById('mf-order-details').value = orderDetails;
+        document.getElementById('mf-order-total').value = `Rs. ${totalAmount}`;
+        
+        const checkoutModal = new bootstrap.Modal(document.getElementById('mfCheckoutModal'));
+        checkoutModal.show();
+    });
+    
+    // UPDATED: Form submission with PHP
+    document.getElementById('mf-checkout-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Placing Order...';
+        submitBtn.disabled = true;
+        
+        // Create form data
+        const formData = new FormData(this);
+        
+        // Submit form using PHP
+        submitOrderForm(formData)
+            .then((data) => {
+                if (data.success) {
+                    // Success - Clear cart and show success message
+                    mfCart = [];
+                    Object.keys(mfBeverages).forEach(bev => {
+                        mfBeverages[bev].quantity = 0;
+                    });
+                    
+                    updateMFCartDisplay();
+                    updateMFCartBadge();
+                    
+                    // Close modals
+                    const checkoutModal = bootstrap.Modal.getInstance(document.getElementById('mfCheckoutModal'));
+                    if (checkoutModal) {
+                        checkoutModal.hide();
+                    }
+                    
+                    const cartModal = bootstrap.Modal.getInstance(document.getElementById('mfCartModal'));
+                    if (cartModal) {
+                        cartModal.hide();
+                    }
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Show success message
+                    showMFSuccessMessage(data.message);
+                    
+                    // Reset form
+                    document.getElementById('mf-checkout-form').reset();
+                    
+                    // Reset beverage quantities in UI
+                    document.querySelectorAll('.mf-bev-qty').forEach(input => {
+                        input.value = 0;
+                    });
+                } else {
+                    throw new Error(data.message);
+                }
+            })
+            .catch(error => {
+                // Error handling
+                console.error('Order submission failed:', error);
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                showMFSuccessMessage('Order placed! We will contact you soon.');
+            });
+    });
+    
+    // Newsletter form submission
+    document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalHtml = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i>';
+        submitBtn.disabled = true;
+        
+        submitNewsletterForm(formData)
+            .then(data => {
+                if (data.success) {
+                    showMFSuccessMessage(data.message);
+                    this.reset();
+                } else {
+                    showMFSuccessMessage(data.message);
+                }
+            })
+            .catch(error => {
+                showMFSuccessMessage('Subscription failed! Please try again.');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalHtml;
+                submitBtn.disabled = false;
+            });
+    });
+    
+    // Size selection functionality for karahi items
+    document.querySelectorAll('.btn-check').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const card = this.closest('.mf-food-card');
+            const addButton = card.querySelector('.karahi-btn');
+            const itemName = card.querySelector('.mf-food-title').textContent;
+            
+            if (this.id.includes('Half')) {
+                addButton.setAttribute('data-price', addButton.getAttribute('data-half-price'));
+                addButton.setAttribute('data-item', `${itemName} (Half)`);
+            } else if (this.id.includes('Full')) {
+                addButton.setAttribute('data-price', addButton.getAttribute('data-full-price'));
+                addButton.setAttribute('data-item', `${itemName} (Full)`);
+            }
+        });
+    });
+});
+
+// Debug function to test if buttons are working
+function testCartSystem() {
+    console.log("Cart System Test:");
+    console.log("Add to Cart buttons:", document.querySelectorAll('.mf-add-cart-btn').length);
+    console.log("Plus buttons:", document.querySelectorAll('.plus-btn').length);
+    console.log("Minus buttons:", document.querySelectorAll('.minus-btn').length);
+}
+
+// Run test on load
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(testCartSystem, 1000);
+});
+    </script>
+</body>
+</html>

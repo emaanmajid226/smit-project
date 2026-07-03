@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Muslim Foods</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="images/faviconlogo.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<style>
+    /* Informational Menu Styles */
+.menu-category {
+    padding: 40px 0;
+    position: relative;
+}
+
+.menu-category:not(:last-child) {
+    border-bottom: 2px dashed #e9ecef;
+    margin-bottom: 50px;
+}
+
+.menu-item {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s ease;
+    border: 1px solid #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(254, 161, 22, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.menu-item:hover::before {
+    left: 100%;
+}
+
+.menu-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border-color: #FEA116;
+}
+
+.menu-item img {
+    border: 4px solid #FEA116;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(254, 161, 22, 0.3);
+}
+
+.menu-item:hover img {
+    transform: scale(1.15) rotate(2deg);
+    border-color: #e59114;
+}
+
+.menu-item .d-flex.justify-content-between {
+    position: relative;
+}
+
+.menu-item .d-flex.justify-content-between::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #FEA116, transparent);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.menu-item:hover .d-flex.justify-content-between::after {
+    width: 100px;
+}
+
+.menu-item h5 {
+    font-weight: 700;
+    color: #0F172B;
+    font-size: 1.2rem;
+    margin-bottom: 0;
+}
+
+.menu-item .text-primary {
+    color: #FEA116 !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.menu-item .text-success {
+    color: #FEA116 !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.menu-item p {
+    color: #6c757d;
+    line-height: 1.6;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* Category Header Styles */
+.menu-category h2 {
+    font-weight: 800;
+    position: relative;
+    padding-bottom: 15px;
+    color: #0F172B;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-category h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #FEA116, #e59114);
+    border-radius: 2px;
+}
+
+.border-top.border-primary {
+    border-color: #FEA116 !important;
+    height: 3px;
+}
+
+.menu-category .text-muted {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* Special Offers Section */
+.menu-category .bg-light.rounded {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+    border: 2px solid #FEA116;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-category .bg-light.rounded::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, rgba(254, 161, 22, 0.1), transparent 30%);
+    animation: rotate 6s linear infinite;
+}
+
+@keyframes rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.offer-item {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 12px;
+    margin: 15px 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.offer-item:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border-color: #FEA116;
+}
+
+.offer-item h5 {
+    font-weight: 800;
+    color: #FEA116;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.offer-item h5::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: #FEA116;
+    border-radius: 1px;
+}
+
+.offer-item p {
+    color: #495057;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.offer-item p:last-child {
+    margin-bottom: 0;
+}
+
+/* Call to Action Section */
+.bg-primary.rounded {
+    background: linear-gradient(135deg, #FEA116 0%, #e59114 100%) !important;
+    border: none;
+    box-shadow: 0 12px 35px rgba(254, 161, 22, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-primary.rounded::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+}
+
+.bg-primary.rounded .text-white {
+    position: relative;
+    z-index: 2;
+}
+
+.bg-primary.rounded h3 {
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bg-primary.rounded h5 {
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.bg-primary.rounded p {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    margin-bottom: 8px;
+}
+
+.bg-primary.rounded .fa-phone,
+.bg-primary.rounded .fa-clock {
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+}
+
+.btn-light {
+    background: white;
+    border: 2px solid white;
+    color: #FEA116;
+    font-weight: 700;
+    padding: 12px 35px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(254, 161, 22, 0.2), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+.btn-light:hover::before {
+    left: 100%;
+}
+
+.btn-light:hover {
+    background: #f8f9fa;
+    border-color: #f8f9fa;
+    color: #e59114;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Price Badge Styles */
+.price-badge {
+    background: linear-gradient(135deg, #FEA116, #FEA116);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+.discount-badge {
+    background: linear-gradient(135deg, #dc3545, #e83e8c);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+/* Section Title Enhancements */
+.section-title {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #FEA116, #e59114);
+    border-radius: 2px;
+}
+
+/* Animation Classes */
+.wow.fadeInUp {
+    animation-duration: 0.8s;
+}
+
+.menu-item {
+    animation-duration: 0.6s;
+}
+
+/* Hover Effects for Icons */
+.bg-primary.rounded .fa-phone,
+.bg-primary.rounded .fa-clock {
+    transition: all 0.3s ease;
+}
+
+.bg-primary.rounded .fa-phone:hover,
+.bg-primary.rounded .fa-clock:hover {
+    transform: scale(1.2);
+    color: #ffd700;
+}
+
+/* Gradient Text Effects */
+.gradient-text {
+    background: linear-gradient(135deg, #FEA116, #e59114);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .menu-item {
+        text-align: center;
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .menu-item .ps-4 {
+        padding-left: 0 !important;
+        margin-top: 20px;
+    }
+    
+    .menu-item img {
+        margin-bottom: 20px;
+        width: 100px !important;
+        height: 100px;
+        object-fit: cover;
+    }
+    
+    .offer-item {
+        margin: 10px 5px;
+        padding: 20px 15px;
+    }
+    
+    .offer-item h5 {
+        font-size: 1.5rem;
+    }
+    
+    .menu-category h2 {
+        font-size: 1.8rem;
+    }
+    
+    .bg-primary.rounded h3 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .menu-category {
+        padding: 30px 0;
+    }
+    
+    .menu-item {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .bg-primary.rounded.p-5 {
+        padding: 25px 20px !important;
+    }
+    
+    .menu-category:not(:last-child) {
+        margin-bottom: 40px;
+    }
+    
+    .offer-item {
+        padding: 15px 10px;
+    }
+    
+    .btn-light {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+    }
+    
+    .menu-item h5 {
+        font-size: 1.1rem;
+    }
+    
+    .menu-item .text-primary,
+    .menu-item .text-success {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .menu-item {
+        padding: 12px;
+    }
+    
+    .menu-item img {
+        width: 80px !important;
+        height: 80px;
+    }
+    
+    .bg-primary.rounded.p-5 {
+        padding: 20px 15px !important;
+    }
+    
+    .offer-item h5 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .menu-item {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .bg-primary.rounded {
+        background: #FEA116 !important;
+        color: black !important;
+    }
+    
+    .btn-light {
+        display: none;
+    }
+}
+</style>
+<style>
+/* Success Notification */
+.mf-success-msg {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 10000;
+    background: #FEA116;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    animation: mfSlideIn 0.5s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@keyframes mfSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mf-success-msg {
+        top: 20px;
+        right: 20px;
+        left: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .mf-success-msg {
+        top: 20px;
+        right: 20px;
+        left: 20px;
+        padding: 12px 20px;
+    }
+}
+</style>
+<body>
+    <div class="container-xxl bg-white p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-xxl position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 px-lg-5 py-3 py-lg-0">
+                <a href="" class="navbar-brand p-0">
+                    <h1 class="text-primary m-0"><i class="fa fa-utensils me-3"></i>Muslim Foods</h1>
+                    <!-- <img src="img/logo.png" alt="Logo"> -->
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0 pe-4">
+                        <a href="index.html" class="nav-item nav-link">Home</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                        <a href="service.html" class="nav-item nav-link">Service</a>
+                        <a href="menu.html" class="nav-item nav-link active">Menu</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu m-0">
+                                <a href="booking.html" class="dropdown-item">Booking</a>
+                                <a href="team.html" class="dropdown-item">Our Team</a>
+                                <a href="testimonial.html" class="dropdown-item">Testimonial</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-xxl py-5 bg-dark hero-header mb-5">
+                <div class="container text-center my-5 pt-5 pb-4">
+                    <h1 class="display-3 text-white mb-3 animated slideInDown">Food Menu</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center text-uppercase">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Menu</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <!-- Navbar & Hero End -->
+
+            <!-- Informational Menu Section Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h5 class=" ff-secondary text-center text-primary fw-normal">Our Menu</h5>
+            <h1 class="mb-5">Explore Our Delicious Offerings</h1>
+        </div>
+
+        <!-- BBQ Section -->
+        <div class="menu-category mb-5">
+            <div class="text-center mb-4">
+                <h2 class="display-6 text-primary">BBQ Items</h2>
+                <div class="border-top border-primary w-25 mx-auto my-3"></div>
+            </div>
+            <div class="row g-4">
+                <!-- Malai Tikka Boti -->
+                <div class="col-lg-6">
+                    <div class="menu-item d-flex align-items-center">
+                        <img class="flex-shrink-0 img-fluid rounded" src="img/milaitikkabotti-min.jpg" alt="Malai Tikka Boti" style="width: 80px;">
+                        <div class="w-100 d-flex flex-column text-start ps-4">
+                            <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-2">
+                                <h5 class="mb-0">Malai Tikka Boti</h5>
+                                <h5 class="text-primary mb-0">Rs. 299</h5>
+                            </div>
+                            <p class="mb-0">4 Pieces - Creamy marinated chicken tikka, tender and flavorful</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Lemon Tikka Boti -->
+                <div class="col-lg-6">
+                    <div class="menu-item d-flex align-items-center">
+                        <img class="flex-shrink-0 img-fluid rounded" src="img/lemontikkabotti-min.jpg" alt="Lemon Tikka Boti" style="width: 80px;">
+                        <div class="w-100 d-flex flex-column text-start ps-4">
+                            <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-2">
+                                <h5 class="mb-0">Lemon Tikka Boti</h5>
+                                <h5 class="text-primary mb-0">Rs. 249</h5>
+                            </div>
+                            <p class="mb-0">4 Pieces - Tangy lemon marinated chicken with zesty flavor</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Beef Tikka -->
+                <div class="col-lg-6">
+                    <div class="menu-item d-flex align-items-center">
+                        <img class="flex-shrink-0 img-fluid rounded" src="img/beeftikkabotti-min.jpg" alt="Beef Tikka" style="width: 80px;">
+                        <div class="w-100 d-flex flex-column text-start ps-4">
+                            <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-2">
+                                <h5 class="mb-0">Beef Tikka</h5>
+                                <h5 class="text-primary mb-0">Rs. 129</h5>
+                            </div>
+                            <p class="mb-0">4 Pieces - Spicy beef pieces grilled to perfection</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Beef Kabab -->
+                <div class="col-lg-6">
+                    <div class="menu-item d-flex align-items-center">
+                        <img class="flex-shrink-0 img-fluid rounded" src="img/beefkabab-min.jpg" alt="Beef Kabab" style="width: 80px;">
+                        <div class="w-100 d-flex flex-column text-start ps-4">
+                            <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-2">
+                                <h5 class="mb-0">Beef Kabab</h5>
+                                <h5 class="text-primary mb-0">Rs. 129</h5>
+                            </div>
+                            <p class="mb-0">1 Piece - Juicy beef kababs with special spices</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Karahi Section -->
+        <div class="menu-category mb-5">
+            <div class="text-center mb-4">
+                <h2 class="display-6 text-primary">Karahi Specials</h2>
+                <div class="border-top border-primary w-25 mx-auto my-3"></div>
+                <p class="text-muted">Available in Half & Full Portions</p>
+            </div>
+            <div class="row g-4">
+                <!-- Beef Kabab Karahi -->
+                <div class="col-lg-6">
+                    <div class="menu-item d-flex align-items-center">
+                        <img class="flex-shrink-0 img-fluid rounded" src="img/beefkababkarahi-min.jpg" alt="Beef Kabab Karahi" style="width: 80px;">
+                        <div class="w-100 d-flex flex-column text-start ps-4">
+                            <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-2">
+                                <h5 class="mb-0">Beef Kabab Karahi</h5>
+                                <div>
+                                    <span class="text-primary me-2">Half: Rs. 999</span>
+                                    <br>
+                                    <span class="text-primary">Full: Rs. 1949</span>
+                                </div>
+                            </div>
+                            <p class="mb-0">Beef kababs cooked in traditional karahi style with rich gravy</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Beef Tikka Karahi -->
+                <div class="col-lg-6">
+                    <div class="menu-item d-flex align-items-center">
+                        <img class="flex-shrink-0 img-fluid rounded" src="img/beeftikkakarahi-min.jpg" alt="Beef Tikka Karahi" style="width: 80px;">
+                        <div class="w-100 d-flex flex-column text-start ps-4">
+                            <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-2">
+                                <h5 class="mb-0">Beef Tikka Karahi</h5>
+                                <div>
+                                    <span class="text-primary me-2">Half: Rs. 999</span>
+                                    <br>
+                                    <span class="text-primary">Full: Rs. 1949</span>
+                                </div>
+                            </div>
+                            <p class="mb-0">Spicy beef tikka cooked in karahi with special masala</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mix Karahi -->
+                <div class="col-lg-6">
+                    <div class="menu-item d-flex align-items-center">
+                        <img class="flex-shrink-0 img-fluid rounded" src="img/beefkarahimix-min.jpg" alt="Mix Karahi" style="width: 80px;">
+                        <div class="w-100 d-flex flex-column text-start ps-4">
+                            <div class="d-flex justify-content-between border-bottom border-secondary pb-2 mb-2">
+                                <h5 class="mb-0">Beef Kabab & Tikka Karahi</h5>
+                                <div>
+                                    <span class="text-primary me-2">Half: Rs. 999</span>
+                                    <br>
+                                    <span class="text-primary">Full: Rs. 1949</span>
+                                </div>
+                            </div>
+                            <p class="mb-0">Perfect combination of beef kabab and tikka in one karahi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+
+        <!-- Call to Action -->
+        <div class="text-center mt-5">
+            <div class="bg-primary rounded p-5 text-white">
+                <h3 class="mb-3">Ready to Order?</h3>
+                <p class="mb-4">Call us now or visit our restaurant to enjoy these delicious dishes!</p>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <i class="fa fa-phone fa-2x mb-2"></i>
+                        <h5>+92 336 9511827</h5>
+                        <p>For Orders & Reservations</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <i class="fa fa-clock fa-2x mb-2"></i>
+                        <h5>Opening Hours</h5>
+                        <p class="mb-1">Monday - Sunday</p>
+                        <p class="mb-0">06:00 PM - 02:00 AM</p>
+                    </div>
+                </div>
+                <a href="index.html" class="btn btn-light btn-lg mt-3">
+                    <i class="fa fa-shopping-cart me-2"></i>Order Online
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Informational Menu Section End -->
+     
+        <!-- Footer Start -->
+        <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Company</h4>
+                        <a class="btn btn-link" href="about.html">About Us</a>
+                        <a class="btn btn-link" href="contact.html">Contact Us</a>
+                        <a class="btn btn-link" href="service.html">Services</a>
+                        <a class="btn btn-link" href="menu.html">Menu</a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Contact</h4>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Rawalpindi, Pakistan</p>
+                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+923369511827</p>
+                        <p class="mb-2"><i class="fa fa-envelope me-3"></i>muslimfoodsrawalpindi@gmail.com</p>
+                        <div class="d-flex pt-2">
+                            <a class="btn btn-outline-light btn-social" href="https://wa.me/923369511827"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Opening</h4>
+                        <h5 class="text-light fw-normal">Monday - Sunday</h5>
+                        <p>06PM - 02AM</p>
+                    </div>
+             <!-- Updated Newsletter Section with PHP -->
+<div class="col-lg-3 col-md-6">
+    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Newsletter</h4>
+    <p>Stay updated with the latest from Muslim Foods! Discover mouth-watering BBQ, sizzling Karahi, and our special Kabab Karahi. Subscribe now and never miss a chance to order your favorite halal dishes straight from our kitchen to your home.</p>
+    
+    <div class="newsletter-form" style="max-width: 400px;">
+        <form id="newsletter-form">
+            <div class="input-group">
+                <input type="email" 
+                       class="form-control" 
+                       name="email" 
+                       placeholder="Your email address" 
+                       required
+                       style="border: 2px solid #FEA116; border-right: none;">
+                <button class="btn btn-primary" type="submit" 
+                        style="background: #FEA116; border: 2px solid #FEA116;">
+                    <i class="fa fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.newsletter-form .input-group {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.newsletter-form .form-control {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 8px 0 0 8px;
+}
+
+.newsletter-form .btn {
+    padding: 12px 20px;
+    border-radius: 0 8px 8px 0;
+    border: none;
+}
+</style>
+                </div>
+            </div>
+            <div class="container">
+                <div class="copyright">
+                    <div class="row">
+                        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                            &copy; <a class="border-bottom" href="#">Muslim Foods</a>, All Right Reserved. 
+                        </div>
+                        <div class="col-md-6 text-center text-md-end mb-3 mb-md-0">
+                             <p>Designed & Developed by: +923033477789</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+   <script>
+// Newsletter form submission
+document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalHtml = submitBtn.innerHTML;
+    
+    submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i>';
+    submitBtn.disabled = true;
+    
+    fetch('newsletter-handler.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showMFSuccessMessage(data.message);
+            this.reset();
+        } else {
+            showMFSuccessMessage(data.message);
+        }
+    })
+    .catch(error => {
+        showMFSuccessMessage('Subscription failed! Please try again.');
+    })
+    .finally(() => {
+        submitBtn.innerHTML = originalHtml;
+        submitBtn.disabled = false;
+    });
+});
+
+// Show success message function (same as index.html)
+function showMFSuccessMessage(message) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'mf-success-msg';
+    messageDiv.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fa fa-check-circle me-2"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(messageDiv);
+    
+    setTimeout(() => {
+        if (messageDiv.parentNode) {
+            messageDiv.remove();
+        }
+    }, 3000);
+}
+</script>
+</body>
+
+</html>
